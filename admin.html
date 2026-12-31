@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>VHAP Admin</title>
+<style>body{font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:16px;background:#fffaf2;color:#222}input{width:100%;box-sizing:border-box;padding:10px;margin:4px 0;border:1px solid #ccc;border-radius:8px}fieldset{border:1px solid #ddd;border-radius:10px;margin:12px 0}button{padding:11px 18px;border:0;border-radius:8px;background:#171717;color:#fff;margin:4px 4px 4px 0;cursor:pointer}#save{background:#16a34a}#msg{font-weight:bold}</style></head><body>
+<h1>VHAP Admin</h1>
+<input id="owner" placeholder="GitHub username">
+<input id="repo" placeholder="Repository name (e.g. vhap)">
+<input id="token" type="password" placeholder="GitHub token">
+<button id="load">Menu load karein</button>
+<div id="list"></div>
+<button id="add" hidden>+ Naya item</button>
+<button id="save" hidden>Save karein</button>
+<p id="msg" role="status"></p>
+<script>
+const $=id=>document.getElementById(id); let sha;
+try{$('owner').value=localStorage.owner||'';$('repo').value=localStorage.repo||''}catch(e){}
+const api=opt=>fetch(`https://api.github.com/repos/${$('owner').value.trim()}/${$('repo').value.trim()}/contents/menu.json${opt?'':'?t='+Date.now()}`,{...opt,headers:{Authorization:'Bearer '+$('token').value.trim(),Accept:'application/vnd.github+json'}}).then(async r=>{if(!r.ok)throw new Error(r.status+' '+(await r.json()).message);return r.json()});
+function row(m={}){
+  const f=document.createElement('fieldset');
+  f.innerHTML='<input data-k="name" placeholder="Item name"><input data-k="price" type="number" min="1" placeholder="Price ₹"><input data-k="info" placeholder="Short description"><input data-k="image" placeholder="Photo ka naam (jaise veg.jpg) ya link"><button>Delete</button>';
+  f.querySelectorAll('input').forEach(i=>i.value=m[i.dataset.k]??'');
+  f.querySelector('button').onclick=()=>f.remove();
+  $('list').appendChild(f);
+}
+$('load').onclick=()=>api().then(d=>{
+  sha=d.sha; $('list').innerHTML='';
+  JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(d.content.replace(/\n/g,'')),c=>c.charCodeAt(0)))).forEach(row);
+  $('add').hidden=$('save').hidden=false; $('msg').textContent='Menu load ho gaya.';
+  try{localStorage.owner=$('owner').value;localStorage.repo=$('repo').value}catch(e){}
+}).catch(e=>$('msg').textContent='Load nahi hua: '+e.message);
+$('add').onclick=()=>row();
+$('save').onclick=()=>{
+  const items=[...document.querySelectorAll('fieldset')].map(f=>Object.fromEntries([...f.querySelectorAll('input')].map(i=>[i.dataset.k,i.dataset.k==='price'?Number(i.value):i.value.trim()])));
+  if(items.some(m=>!m.name||!(m.price>0))){$('msg').textContent='Har item ka naam aur price bharein.';return}
+  const content=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(items,null,1))));
+  $('save').disabled=true;
+  api({method:'PUT',body:JSON.stringify({message:'Menu update',content,sha})}).then(d=>{sha=d.content.sha;$('msg').textContent='Save ho gaya. Site pe 1-2 minute mein dikhega.'}).catch(e=>$('msg').textContent='Save nahi hua: '+e.message).finally(()=>$('save').disabled=false);
+};
+</script></body></html>

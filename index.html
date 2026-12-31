@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VHAP Cloud Kitchen | Order Momos</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#fffaf2;color:#222}
+header{background:#171717;color:white;padding:20px;text-align:center}
+.logo{font-size:38px;font-weight:bold;color:#ffc107;letter-spacing:5px}
+header p{font-size:13px;margin-top:5px}
+.hero{background:linear-gradient(#0008,#0008),url('https://images.unsplash.com/photo-1563245372-f21724e3856d?w=1200') center/cover;color:white;text-align:center;padding:100px 20px}
+.hero h1{font-size:38px;margin-bottom:15px}
+.hero p{font-size:17px;margin-bottom:25px}
+.btn{display:inline-block;background:#16a34a;color:white;text-decoration:none;padding:13px 25px;border-radius:30px;font-weight:bold}
+.menu{padding:50px 20px;text-align:center}
+.menu h2{font-size:30px;margin-bottom:30px;color:#222}
+.menu-container{display:flex;justify-content:center;flex-wrap:wrap;gap:25px}
+.card{background:white;width:290px;border-radius:15px;overflow:hidden;box-shadow:0 5px 20px #0002;padding-bottom:20px}
+.card img{width:100%;height:190px;object-fit:cover}
+.card h3{margin:15px 5px 8px}
+.price{color:#e65100;font-size:27px;font-weight:bold;margin:10px}
+.card p{color:#666;margin-bottom:18px}
+.order-btn{background:#16a34a;color:white;padding:12px 20px;border-radius:8px;text-decoration:none;display:inline-block;font-weight:bold}
+.about{text-align:center;padding:40px 20px;background:#fff0d5}
+footer{background:#171717;color:white;text-align:center;padding:25px 10px}
+footer a{color:#ffc107;text-decoration:none}
+.whatsapp{position:fixed;bottom:20px;right:20px;background:#25d366;color:white;padding:15px 20px;border-radius:40px;text-decoration:none;font-weight:bold;box-shadow:0 4px 12px #0004}
+@media(max-width:600px){.hero h1{font-size:29px}.card{width:100%;max-width:350px}}
+.order-btn{border:0;cursor:pointer;font-size:15px}
+.box{background:#fff;border:1px solid #e5e5e5;border-radius:14px;max-width:600px;margin:20px auto;padding:18px}
+.box label{display:block;font-weight:bold;font-size:13px;margin:12px 0 5px}
+.box input,.box textarea,.box select{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font:inherit}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0}
+.row button,#copy{padding:6px 12px;border:1px solid #333;border-radius:6px;background:#fff;color:#222;cursor:pointer}
+.box small{display:block;color:#666;margin-top:10px}
+#upi{background:#f6f8f3;padding:12px;border-radius:8px;margin-top:12px;overflow-wrap:anywhere}
+#place{width:100%;margin-top:14px;padding:14px}
+#err{color:#c00;font-weight:bold;margin-top:10px}
+footer{padding-bottom:90px!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">VHAP</div>
+  <p>CLOUD KITCHEN</p>
+  <p>Fresh • Hot • Delicious</p>
+</header>
+
+<section class="hero">
+  <h1>Welcome to VHAP!</h1>
+  <p>Enjoy Delicious Chicken Momos with Special Chutney.</p>
+  <a href="#menu" class="btn">Explore Our Menu</a>
+</section>
+
+<section class="menu" id="menu">
+  <h2>Our Special Menu</h2>
+  <div class="menu-container" id="items"></div>
+</section>
+
+<div style="padding:0 14px">
+<div class="box">
+  <h2>Your Cart</h2>
+  <div id="cart"></div>
+  <div class="row"><b>Item subtotal</b><b id="sub">₹0</b></div>
+  <small>Home delivery charge is extra. VHAP will confirm the delivery charge and final amount on WhatsApp before preparing your order.</small>
+</div>
+<div class="box">
+  <h2>Delivery Details</h2>
+  <label for="name">Your name *</label><input id="name" placeholder="Enter your name">
+  <label for="mob">Mobile number *</label><input id="mob" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number">
+  <label for="addr">Full delivery address *</label><textarea id="addr" rows="3" placeholder="House / landmark, road, area, town, PIN code"></textarea>
+  <label for="note">Order instructions (optional)</label><input id="note" placeholder="e.g. Call when you arrive">
+  <label for="pay">Payment method *</label><select id="pay"><option>UPI</option><option>Cash on delivery</option></select>
+  <div id="upi">UPI ID: <b id="upiid">jndprojectsparash17-1@oksbi</b> <button id="copy" type="button">Copy UPI ID</button>
+    <small>First send your order on WhatsApp. Pay only the amount VHAP confirms, then share the payment screenshot. Do not pay an unconfirmed amount.</small></div>
+  <div id="err" role="alert"></div>
+  <button class="order-btn" id="place">Place Order on WhatsApp</button>
+  <small>Your order is submitted only after you press Send in WhatsApp and VHAP confirms it.</small>
+</div>
+</div>
+
+<section class="about">
+  <h2>Why Choose VHAP?</h2><br>
+  <p>❤️ Freshly Prepared Momos</p><br>
+  <p>🌶️ Special Homemade Chutney</p><br>
+  <p>🔥 Hot &amp; Delicious Food</p><br>
+  <p>📦 Customer Pickup &amp; Home Delivery</p>
+</section>
+
+<footer>
+  <h2>VHAP CLOUD KITCHEN</h2><br>
+  <p>For Orders &amp; Enquiries</p><br>
+  <p>WhatsApp: 9101521742</p><br>
+  <a href="https://wa.me/919101521742" target="_blank" rel="noopener">Contact Us on WhatsApp</a>
+  <br><br>
+  <p>© 2026 VHAP Cloud Kitchen. All Rights Reserved.</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/919101521742" target="_blank" rel="noopener">WhatsApp Order</a>
+<script>
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let menu=[], qty=[];
+const total=()=>menu.reduce((s,m,i)=>s+m.price*qty[i],0);
+function draw(){
+  $('cart').innerHTML=menu.map((m,i)=>qty[i]?`<div class="row"><span>${esc(m.name)} × ${qty[i]} = ₹${m.price*qty[i]}</span><span><button data-i="${i}" data-d="-1">−</button> <button data-i="${i}" data-d="1">+</button></span></div>`:'').join('')||'<p class="row">Your cart is empty. Add an item to get started.</p>';
+  $('sub').textContent='₹'+total();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-i]'); if(!b)return;
+  const i=+b.dataset.i; qty[i]=Math.max(0,qty[i]+ +b.dataset.d); draw();
+  if(b.classList.contains('order-btn')){b.textContent='Added ✓';setTimeout(()=>b.textContent='Add to Cart',900)}
+});
+fetch('menu.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+  menu=d; qty=d.map(()=>0);
+  $('items').innerHTML=d.map((m,i)=>`<div class="card">${m.image?`<img src="${esc(m.image)}" alt="${esc(m.name)}">`:''}<h3>${esc(m.name)}</h3><div class="price">₹${m.price}/-</div><p>${esc(m.info||'')}</p><button class="order-btn" data-i="${i}" data-d="1">Add to Cart</button></div>`).join('');
+  draw();
+}).catch(()=>$('items').textContent='Menu load nahi hua. Page refresh karein.');
+$('pay').onchange=()=>$('upi').hidden=$('pay').value!=='UPI';
+$('copy').onclick=()=>navigator.clipboard.writeText($('upiid').textContent).then(()=>$('copy').textContent='Copied');
+$('place').onclick=()=>{
+  const v=id=>$(id).value.trim();
+  const err=!total()?'Please add an item to your cart.':!v('name')?'Please enter your name.':!/^\d{10}$/.test(v('mob'))?'Please enter a 10-digit mobile number.':!v('addr')?'Please enter your address.':'';
+  $('err').textContent=err; if(err)return;
+  const t=['*VHAP - New Order*',...menu.map((m,i)=>qty[i]?`• ${m.name} x ${qty[i]} = ₹${m.price*qty[i]}`:''),`*Item subtotal: ₹${total()}* (delivery extra)`,`Name: ${v('name')}`,`Mobile: ${v('mob')}`,`Address: ${v('addr')}`,`Payment: ${v('pay')}`,v('note')&&`Note: ${v('note')}`].filter(Boolean).join('\n');
+  location.href='https://wa.me/919101521742?text='+encodeURIComponent(t);
+};
+</script>
+</body>
+</html>
